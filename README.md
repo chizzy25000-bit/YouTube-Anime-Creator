@@ -37,7 +37,18 @@ The following variables must be set in your environment:
 - **`main.py`**: Orchestrates the full pipeline and ensures crash resilience via a local SQLite database.
 
 ## 4. Usage
-Run the pipeline:
+Run the pipeline locally:
 ```bash
 python main.py
 ```
+
+## 5. Cloud Deployment (GitHub Actions)
+The pipeline is pre-configured for GitHub Actions.
+
+1.  **Configure Secrets**: In your GitHub repository, go to `Settings > Secrets and variables > Actions` and add the following **Repository secrets**:
+    - `GOOGLE_API_KEY`
+    - `YT_CLIENT_ID`
+    - `YT_CLIENT_SECRET`
+    - `YT_REFRESH_TOKEN`
+2.  **Workflow**: The workflow is located at `.github/workflows/pipeline.yml`. It is set to run daily at midnight or can be triggered manually via the **Actions** tab in GitHub.
+3.  **Persistence**: Note that GitHub Actions runners have ephemeral storage. The local `anime_vault.db` and `./temp` folders are wiped after each run. For long-term resumption across different runner instances, consider integrating an external database or caching the `.db` file using `actions/cache`.
