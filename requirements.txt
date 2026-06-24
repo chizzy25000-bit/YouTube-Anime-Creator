@@ -1,0 +1,10 @@
+kokoro>=0.9.4
+soundfile
+torch
+google-generativeai
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+requests
+pydantic
+numpy
